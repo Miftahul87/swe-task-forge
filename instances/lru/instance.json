@@ -1,0 +1,17 @@
+{
+ "instance_id": "lru",
+ "problem_statement": "LRUCache evicts entries that were just read\n\nReading a key should count as using it. With a cache of capacity 2:\n\n    c = LRUCache(2)\n    c.put(\"a\", 1); c.put(\"b\", 2)\n    c.get(\"a\")\n    c.put(\"c\", 3)\n\nI expect \"b\" to be evicted because \"a\" was used more recently, but \"a\" is the one\nthat disappears. It looks like only writes update the order.\n",
+ "patch": "diff --git a/lru.py b/lru.py\n--- a/lru.py\n+++ b/lru.py\n@@ -12,6 +12,7 @@\n     def get(self, key, default=None):\n         if key not in self._items:\n             return default\n+        self._items.move_to_end(key)\n         return self._items[key]\n \n     def put(self, key, value):\n",
+ "test_patch": "diff --git a/tests/test_lru.py b/tests/test_lru.py\n--- a/tests/test_lru.py\n+++ b/tests/test_lru.py\n@@ -28,6 +28,20 @@\n         with self.assertRaises(ValueError):\n             LRUCache(0)\n \n+    def test_get_counts_as_use(self):\n+        c = LRUCache(2)\n+        c.put(\"a\", 1)\n+        c.put(\"b\", 2)\n+        c.get(\"a\")\n+        c.put(\"c\", 3)\n+        self.assertEqual(c.keys(), [\"a\", \"c\"])\n+        self.assertIsNone(c.get(\"b\"))\n+\n+    def test_get_of_missing_key_does_not_insert(self):\n+        c = LRUCache(2)\n+        c.get(\"nope\")\n+        self.assertEqual(len(c), 0)\n+\n \n if __name__ == \"__main__\":\n     unittest.main()\n",
+ "FAIL_TO_PASS": [
+  "tests.test_lru.TestLRU.test_get_counts_as_use"
+ ],
+ "PASS_TO_PASS": [
+  "tests.test_lru.TestLRU.test_capacity_must_be_positive",
+  "tests.test_lru.TestLRU.test_evicts_oldest_insert",
+  "tests.test_lru.TestLRU.test_get_of_missing_key_does_not_insert",
+  "tests.test_lru.TestLRU.test_put_and_get",
+  "tests.test_lru.TestLRU.test_put_existing_key_refreshes_it"
+ ],
+ "test_dir": "tests"
+}

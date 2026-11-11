@@ -1,0 +1,19 @@
+{
+ "instance_id": "csvlite",
+ "problem_statement": "Fields containing commas or quotes are corrupted on read and on write\n\n`parse_line('1,\"Smith, John\",paid')` returns four fields instead of three, and\n`format_row([\"a,b\", \"c\"])` writes `a,b,c`, which reads back as three fields.\n\nBoth directions should follow the usual CSV convention: a field that contains a\ncomma or a double quote is wrapped in double quotes, and a double quote inside a\nquoted field is written twice. Plain fields must keep working unchanged, and a row\nwritten by format_row must read back identically through parse_line.\n",
+ "patch": "diff --git a/csvlite/reader.py b/csvlite/reader.py\n--- a/csvlite/reader.py\n+++ b/csvlite/reader.py\n@@ -1,3 +1,24 @@\n def parse_line(line):\n     \"\"\"Split one CSV record into fields.\"\"\"\n-    return line.rstrip(\"\\n\").split(\",\")\n+    line = line.rstrip(\"\\n\")\n+    fields, cur, quoted, i = [], [], False, 0\n+    while i < len(line):\n+        ch = line[i]\n+        if quoted:\n+            if ch == '\"' and line[i + 1:i + 2] == '\"':\n+                cur.append('\"')\n+                i += 1\n+            elif ch == '\"':\n+                quoted = False\n+            else:\n+                cur.append(ch)\n+        elif ch == '\"' and not cur:\n+            quoted = True\n+        elif ch == \",\":\n+            fields.append(\"\".join(cur))\n+            cur = []\n+        else:\n+            cur.append(ch)\n+        i += 1\n+    fields.append(\"\".join(cur))\n+    return fields\ndiff --git a/csvlite/writer.py b/csvlite/writer.py\n--- a/csvlite/writer.py\n+++ b/csvlite/writer.py\n@@ -1,3 +1,9 @@\n def format_row(fields):\n     \"\"\"Join fields into one CSV record (no trailing newline).\"\"\"\n-    return \",\".join(str(f) for f in fields)\n+    out = []\n+    for f in fields:\n+        s = str(f)\n+        if any(c in s for c in ',\"'):\n+            s = '\"' + s.replace('\"', '\"\"') + '\"'\n+        out.append(s)\n+    return \",\".join(out)\n",
+ "test_patch": "diff --git a/tests/test_csvlite.py b/tests/test_csvlite.py\n--- a/tests/test_csvlite.py\n+++ b/tests/test_csvlite.py\n@@ -15,3 +15,18 @@\n \n     def test_plain_round_trip(self):\n         self.assertEqual(parse_line(format_row([\"x\", \"y z\", \"\"])), [\"x\", \"y z\", \"\"])\n+\n+\n+class TestQuoting(unittest.TestCase):\n+    def test_parse_quoted_comma(self):\n+        self.assertEqual(parse_line('1,\"Smith, John\",paid'), [\"1\", \"Smith, John\", \"paid\"])\n+\n+    def test_parse_escaped_quote(self):\n+        self.assertEqual(parse_line('\"say \"\"hi\"\"\",x'), ['say \"hi\"', \"x\"])\n+\n+    def test_format_quotes_when_needed(self):\n+        self.assertEqual(format_row([\"a,b\", 'c\"d', \"e\"]), '\"a,b\",\"c\"\"d\",e')\n+\n+    def test_round_trip_with_special_characters(self):\n+        row = [\"Smith, John\", 'the \"big\" one', \"\", \"plain\"]\n+        self.assertEqual(parse_line(format_row(row)), row)\n",
+ "FAIL_TO_PASS": [
+  "tests.test_csvlite.TestQuoting.test_format_quotes_when_needed",
+  "tests.test_csvlite.TestQuoting.test_parse_escaped_quote",
+  "tests.test_csvlite.TestQuoting.test_parse_quoted_comma",
+  "tests.test_csvlite.TestQuoting.test_round_trip_with_special_characters"
+ ],
+ "PASS_TO_PASS": [
+  "tests.test_csvlite.TestPlain.test_format_plain",
+  "tests.test_csvlite.TestPlain.test_parse_empty_fields",
+  "tests.test_csvlite.TestPlain.test_parse_plain",
+  "tests.test_csvlite.TestPlain.test_plain_round_trip"
+ ],
+ "test_dir": "tests"
+}

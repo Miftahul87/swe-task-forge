@@ -1,0 +1,20 @@
+{
+ "instance_id": "semver",
+ "problem_statement": "compare() ignores pre-release tags\n\n`compare(\"1.0.0-rc.1\", \"1.0.0\")` returns 0, so `newest()` can pick a release\ncandidate over the final release depending on list order.\n\nPre-release precedence should follow the semver.org rules: a version with a\npre-release tag is lower than the same version without one; identifiers are compared\nleft to right; numeric identifiers compare as numbers and are lower than\nalphanumeric ones; if all shared identifiers are equal, the longer tag is higher.\n",
+ "patch": "diff --git a/semver.py b/semver.py\n--- a/semver.py\n+++ b/semver.py\n@@ -6,9 +6,18 @@\n     return tuple(int(part) for part in core.split(\".\"))\n \n \n+def _prerelease_key(version):\n+    if \"-\" not in version:\n+        return (1,)                      # a release sorts after all its pre-releases\n+    parts = []\n+    for ident in version.split(\"-\", 1)[1].split(\".\"):\n+        parts.append((0, int(ident), \"\") if ident.isdigit() else (1, 0, ident))\n+    return (0, tuple(parts))\n+\n+\n def compare(a, b):\n     \"\"\"Return -1, 0 or 1 as a is lower than, equal to or higher than b.\"\"\"\n-    pa, pb = parse(a), parse(b)\n+    pa, pb = (parse(a), _prerelease_key(a)), (parse(b), _prerelease_key(b))\n     return (pa > pb) - (pa < pb)\n \n \n",
+ "test_patch": "diff --git a/tests/test_prerelease.py b/tests/test_prerelease.py\nnew file mode 100644\n--- /dev/null\n+++ b/tests/test_prerelease.py\n@@ -0,0 +1,20 @@\n+import unittest\n+\n+from semver import compare, newest\n+\n+\n+class TestPrerelease(unittest.TestCase):\n+    def test_prerelease_is_lower_than_release(self):\n+        self.assertEqual(compare(\"1.0.0-rc.1\", \"1.0.0\"), -1)\n+\n+    def test_numeric_identifiers_compare_as_numbers(self):\n+        self.assertEqual(compare(\"1.0.0-rc.10\", \"1.0.0-rc.2\"), 1)\n+\n+    def test_numeric_identifier_is_lower_than_text(self):\n+        self.assertEqual(compare(\"1.0.0-1\", \"1.0.0-alpha\"), -1)\n+\n+    def test_shorter_prerelease_is_lower(self):\n+        self.assertEqual(compare(\"1.0.0-alpha\", \"1.0.0-alpha.1\"), -1)\n+\n+    def test_newest_prefers_the_release(self):\n+        self.assertEqual(newest([\"1.0.0-rc.2\", \"1.0.0\", \"1.0.0-rc.10\"]), \"1.0.0\")\n",
+ "FAIL_TO_PASS": [
+  "tests.test_prerelease.TestPrerelease.test_newest_prefers_the_release",
+  "tests.test_prerelease.TestPrerelease.test_numeric_identifier_is_lower_than_text",
+  "tests.test_prerelease.TestPrerelease.test_numeric_identifiers_compare_as_numbers",
+  "tests.test_prerelease.TestPrerelease.test_prerelease_is_lower_than_release",
+  "tests.test_prerelease.TestPrerelease.test_shorter_prerelease_is_lower"
+ ],
+ "PASS_TO_PASS": [
+  "tests.test_core.TestCore.test_equal",
+  "tests.test_core.TestCore.test_newest",
+  "tests.test_core.TestCore.test_numeric_not_lexical",
+  "tests.test_core.TestCore.test_parse"
+ ],
+ "test_dir": "tests"
+}

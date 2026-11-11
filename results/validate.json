@@ -1,0 +1,306 @@
+[
+ {
+  "instance_id": "csvlite",
+  "valid": true,
+  "checks": [
+   {
+    "name": "schema",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "gold_patch_leaves_tests_alone",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "test_patch_only_touches_tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "problem_statement_present",
+    "ok": true,
+    "detail": "fewer than 15 words"
+   },
+   {
+    "name": "statement_does_not_contain_the_fix",
+    "ok": true,
+    "detail": "leaks: []"
+   },
+   {
+    "name": "base_suite_is_green",
+    "ok": true,
+    "detail": "failing at base: []"
+   },
+   {
+    "name": "patches_apply",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "fail_to_pass_not_empty",
+    "ok": true,
+    "detail": "the fix is not tested"
+   },
+   {
+    "name": "fail_to_pass_fails_before_fix",
+    "ok": true,
+    "detail": "already passing: []"
+   },
+   {
+    "name": "fail_to_pass_passes_after_fix",
+    "ok": true,
+    "detail": "still failing: []"
+   },
+   {
+    "name": "pass_to_pass_stays_green",
+    "ok": true,
+    "detail": "not green on both sides: []"
+   },
+   {
+    "name": "fix_breaks_nothing",
+    "ok": true,
+    "detail": "regressions: []"
+   },
+   {
+    "name": "lists_match_observed_behaviour",
+    "ok": true,
+    "detail": "undeclared or stale entries: []"
+   },
+   {
+    "name": "results_are_deterministic",
+    "ok": true,
+    "detail": "flaky over 3 runs: []"
+   }
+  ]
+ },
+ {
+  "instance_id": "intervals",
+  "valid": true,
+  "checks": [
+   {
+    "name": "schema",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "gold_patch_leaves_tests_alone",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "test_patch_only_touches_tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "problem_statement_present",
+    "ok": true,
+    "detail": "fewer than 15 words"
+   },
+   {
+    "name": "statement_does_not_contain_the_fix",
+    "ok": true,
+    "detail": "leaks: []"
+   },
+   {
+    "name": "base_suite_is_green",
+    "ok": true,
+    "detail": "failing at base: []"
+   },
+   {
+    "name": "patches_apply",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "fail_to_pass_not_empty",
+    "ok": true,
+    "detail": "the fix is not tested"
+   },
+   {
+    "name": "fail_to_pass_fails_before_fix",
+    "ok": true,
+    "detail": "already passing: []"
+   },
+   {
+    "name": "fail_to_pass_passes_after_fix",
+    "ok": true,
+    "detail": "still failing: []"
+   },
+   {
+    "name": "pass_to_pass_stays_green",
+    "ok": true,
+    "detail": "not green on both sides: []"
+   },
+   {
+    "name": "fix_breaks_nothing",
+    "ok": true,
+    "detail": "regressions: []"
+   },
+   {
+    "name": "lists_match_observed_behaviour",
+    "ok": true,
+    "detail": "undeclared or stale entries: []"
+   },
+   {
+    "name": "results_are_deterministic",
+    "ok": true,
+    "detail": "flaky over 3 runs: []"
+   }
+  ]
+ },
+ {
+  "instance_id": "lru",
+  "valid": true,
+  "checks": [
+   {
+    "name": "schema",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "gold_patch_leaves_tests_alone",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "test_patch_only_touches_tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "problem_statement_present",
+    "ok": true,
+    "detail": "fewer than 15 words"
+   },
+   {
+    "name": "statement_does_not_contain_the_fix",
+    "ok": true,
+    "detail": "leaks: []"
+   },
+   {
+    "name": "base_suite_is_green",
+    "ok": true,
+    "detail": "failing at base: []"
+   },
+   {
+    "name": "patches_apply",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "fail_to_pass_not_empty",
+    "ok": true,
+    "detail": "the fix is not tested"
+   },
+   {
+    "name": "fail_to_pass_fails_before_fix",
+    "ok": true,
+    "detail": "already passing: []"
+   },
+   {
+    "name": "fail_to_pass_passes_after_fix",
+    "ok": true,
+    "detail": "still failing: []"
+   },
+   {
+    "name": "pass_to_pass_stays_green",
+    "ok": true,
+    "detail": "not green on both sides: []"
+   },
+   {
+    "name": "fix_breaks_nothing",
+    "ok": true,
+    "detail": "regressions: []"
+   },
+   {
+    "name": "lists_match_observed_behaviour",
+    "ok": true,
+    "detail": "undeclared or stale entries: []"
+   },
+   {
+    "name": "results_are_deterministic",
+    "ok": true,
+    "detail": "flaky over 3 runs: []"
+   }
+  ]
+ },
+ {
+  "instance_id": "semver",
+  "valid": true,
+  "checks": [
+   {
+    "name": "schema",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "gold_patch_leaves_tests_alone",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "test_patch_only_touches_tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "problem_statement_present",
+    "ok": true,
+    "detail": "fewer than 15 words"
+   },
+   {
+    "name": "statement_does_not_contain_the_fix",
+    "ok": true,
+    "detail": "leaks: []"
+   },
+   {
+    "name": "base_suite_is_green",
+    "ok": true,
+    "detail": "failing at base: []"
+   },
+   {
+    "name": "patches_apply",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "fail_to_pass_not_empty",
+    "ok": true,
+    "detail": "the fix is not tested"
+   },
+   {
+    "name": "fail_to_pass_fails_before_fix",
+    "ok": true,
+    "detail": "already passing: []"
+   },
+   {
+    "name": "fail_to_pass_passes_after_fix",
+    "ok": true,
+    "detail": "still failing: []"
+   },
+   {
+    "name": "pass_to_pass_stays_green",
+    "ok": true,
+    "detail": "not green on both sides: []"
+   },
+   {
+    "name": "fix_breaks_nothing",
+    "ok": true,
+    "detail": "regressions: []"
+   },
+   {
+    "name": "lists_match_observed_behaviour",
+    "ok": true,
+    "detail": "undeclared or stale entries: []"
+   },
+   {
+    "name": "results_are_deterministic",
+    "ok": true,
+    "detail": "flaky over 3 runs: []"
+   }
+  ]
+ }
+]
