@@ -1,5 +1,7 @@
 # swe-task-forge
 
+[![ci](https://github.com/Miftahul87/swe-task-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/Miftahul87/swe-task-forge/actions/workflows/ci.yml)
+
 Build, validate and score **SWE-bench style task instances**: a repository at
 a buggy commit, a problem statement, a gold patch, a test patch, and the lists
 of tests that must go from failing to passing (`FAIL_TO_PASS`) and stay
@@ -12,6 +14,15 @@ statement that contains the answer. This tool derives the test lists by
 running the tests and then checks for each of those defects.
 
 Standard library only. Needs `git` on the PATH (for `git apply`).
+
+## Install
+
+```bash
+pip install git+https://github.com/Miftahul87/swe-task-forge
+swe-forge --help
+```
+
+Python 3.11+. You can also run it from a checkout with `python -m`.
 
 ## What it does
 
